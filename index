@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. erronka: aparkalekua</title>
+<meta name="claude:search" content="Aparkaleku adimendun baten aurkezpen interaktiboa, euskaraz eta hitz errazekin, hamaika pantailatan. Leku libre bat bilatzeko jokoa, aparkalekuaren simulazioa txatarekin, segurtasunaren eta babeskopien azalpen errazak eta energia-kalkulagailua ditu; azken pantailan, xehetasun teknikoak. Interactive sales pitch, parking demo, slide deck.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@500..700&display=swap">
+<style>
+/* VOICE everyday: ikasleen aurkezpena, klasean proiektatzeko
+   IDEA aparkaleku bat eta bide-seinaleak; pantaila bakoitza seinale handi bat
+   PICTURE pantaila bakoitzeko simulazioa
+   COLOUR ikatz-beltza, zian elektrikoa, bioleta elektrikoa; paleta iluna beti
+   TYPE Overpass (bide-seinaleen letra) + Overpass Mono
+   LAYOUT pantaila bat = ideia bat, hitz errazekin; mugikorrean zutabe bakarra */
+:root{color-scheme:dark;--bg:#0d0f12;--ink:#f2f4f0;--soft:#b4bcc6;--line:#4a525e;--card:#1f242b;--link:#b9a8ff;--blue:#5a31f4;--yel:#35dcff;--asf:#1a1e24;--no:#ff8f85;--ok:#8fdca9}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:clamp(16px,min(1.28vw,2.25vh),26px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:1.06rem/1.45 Overpass,Arial,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.08;font-weight:800;text-wrap:balance}h3{font-size:1.4rem;line-height:1.2;font-weight:700}
+.soft{color:var(--soft)}.small{font-size:max(.85rem,14px)}code,.mono{font-family:"Overpass Mono",monospace;font-weight:600}
+button,select,input{font:600 1rem/1.2 Overpass,Arial,sans-serif;min-height:44px;border-radius:8px}button{cursor:pointer;color:inherit}
+.btn{background:var(--yel);color:#0d0f12;border:0;padding:.75rem 1.2rem .6rem}.btn:hover{background:#8aebff}.btn.alt{background:none;color:inherit;border:2px solid currentColor}.btn.alt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #0d0f12}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{background:#000000;color:#fff;display:flex;align-items:center;padding:0 10px;flex:none;order:2}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+nav li{flex:none}nav a{display:block;color:#e4deff;text-decoration:none;font-size:max(.82rem,14px);font-weight:600;padding:14px 10px 11px;white-space:nowrap;border-top:4px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--yel);background:var(--blue)}
+nav button{background:none;border:0;width:44px;flex:none;display:grid;place-items:center}nav button:hover{background:var(--blue)}nav button:disabled{opacity:.35}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
+#deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex}
+.in{width:100%;max-width:84rem;margin:auto;padding:1.6rem max(4vw,16px);display:flex;flex-direction:column;gap:1.3rem}
+.in>*{flex-shrink:0}
+.b1{background:var(--blue);color:#fff}.b2{background:var(--yel);color:#0d0f12}.b3{background:var(--asf);color:#f4f5f0}.b4{background:var(--card)}
+.b1 .soft{color:#e4deff}.b3 .soft{color:#ced6dc}.b2 .soft{color:#06262e}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:1.4rem}.in{margin:0 auto;align-self:flex-start}}
+</style>
+<main id="deck" tabindex="-1">
+
+<style>
+#azala{position:relative}
+#azala h1{font-size:clamp(2.7rem,8vw,6.4rem);line-height:1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.road{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-left:5px solid #fff}
+.bay{height:clamp(110px,27vh,260px);border:0;border-right:5px solid #fff;border-top:5px solid #fff;border-radius:0;background:none;padding:.6rem .2rem;display:grid;place-items:center;font-size:1.1rem}
+.bay:hover{background:#4520d0}.bay svg{height:100%;max-width:100%;animation:in .45s ease-out}.bay.free{background:var(--yel);color:#0d0f12}
+@keyframes in{from{transform:translateY(45%);opacity:0}}
+@media(max-width:600px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="s b1" id="azala" data-n="Hasiera"><div class="in">
+<h1>Ba al dago leku librerik?</h1>
+<p style="font-size:1.35rem;max-width:40em">Iritsi aurretik jakingo duzu. CIFP Txurdinagarako aparkaleku adimenduna.</p>
+<div class="road" id="road"></div>
+<div class="row" style="justify-content:space-between"><p><b>2. erronka</b><br>Gaizka, Kimetz eta Ugaitz</p><button class="btn" data-go="1">Hasi aurkezpena</button></div>
+</div></section>
+
+<style>
+.lead{font-size:1.4rem;line-height:1.4;max-width:38em}
+.hunt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:5px solid #fcfcf9}
+.hunt button{height:clamp(92px,19vh,190px);border:0;border-right:5px solid #fcfcf9;border-top:5px solid #fcfcf9;border-radius:0;background:#0d0f12;color:#fff;padding:.4rem;display:grid;place-items:center;font-size:2rem}
+.hunt button.seen{background:#2c323b;font-size:1.1rem}.hunt button.free{background:#5a31f4;font-size:1.3rem}.hunt button:not(.seen):not(.free):hover{background:#2c323b}.hunt svg{height:min(100%,14vh);max-width:100%}
+@media(max-width:600px){.hunt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="s b2" id="arazoa" data-n="Arazoa"><div class="in">
+<h2>Goizeko zortziak dira. Aurkitu leku bat.</h2>
+<p class="lead" id="hm" role="status">Sakatu leku bat libre dagoen ikusteko. Presaka zabiltza!</p>
+<div class="hunt" id="hunt"></div>
+<div class="row"><button class="btn" id="hs" style="background:#0d0f12;color:#fff">Orain, gure sistemarekin</button><button class="btn alt" id="hr">Berriro</button></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem minmax(0,1.35fr) 3.4rem minmax(0,1.25fr);align-items:center}
+.st{background:#0d0f12;border:3px solid #6c7683;border-radius:14px;padding:1.1rem 1.2rem;transition:border-color .25s,background .25s}
+.st.on{border-color:var(--yel);background:#07080a}.st p{font-size:1.15rem;line-height:1.35}
+.ar{height:6px;background:#6c7683;transition:background .25s;position:relative}.ar::after{content:"";position:absolute;right:-1px;top:-8px;border:11px solid transparent;border-right:0;border-left-color:inherit;border-left:15px solid #6c7683;transition:border-color .25s}.ar.on{background:var(--yel)}.ar.on::after{border-left-color:var(--yel)}
+.outs{display:grid;gap:.8rem}.sql{font-size:max(.86rem,14px);line-height:1.5;min-height:7.5em;margin-top:.5rem;overflow-wrap:anywhere}
+.num{font-size:2.6rem;font-weight:800;line-height:1;color:var(--yel)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.ar{width:6px;height:26px;margin:auto}.ar::after{right:-8px;top:auto;bottom:-3px;border:11px solid transparent;border-bottom:0;border-top:15px solid #6c7683}.ar.on::after{border-left-color:transparent;border-top-color:var(--yel)}}
+</style>
+<style>.flow3{grid-template-columns:minmax(0,1fr) 3.4rem minmax(0,1fr) 3.4rem minmax(0,1fr)}.flow3 .st{min-height:13rem;display:flex;flex-direction:column;gap:.6rem;justify-content:center;padding:1.5rem}.flow3 h3{font-size:1.7rem}@media(max-width:760px){.flow3{grid-template-columns:minmax(0,1fr)}.flow3 .st{min-height:0}}</style>
+<section class="s b3" id="nola" data-n="Nola dabil"><div class="in">
+<h2>Hiru urrats, besterik ez</h2>
+<div class="flow flow3">
+<div class="st" data-f="0"><h3>Autoa sartzen da</h3><p id="f0">Sistemak matrikula idazten du.</p></div><div class="ar" data-f="1"></div>
+<div class="st" data-f="1"><h3>Sistemak zenbatzen du</h3><p id="f1">Koaderno batean bezala, baina bakarrik eta segundo batean.</p></div><div class="ar" data-f="2"></div>
+<div class="st" data-f="2"><h3>Zuk ikusten duzu</h3><p><span class="num" data-free></span> leku libre</p><p class="soft">Webgunean, sarrerako panelean edo txatean galdetuta.</p></div>
+</div>
+<div class="row"><button class="btn" id="fin">Auto bat sartu</button><button class="btn alt" id="fout">Auto bat atera</button></div>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.1rem}
+.lot{background:var(--asf);color:#f4f5f0;border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.zh{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.2rem;font-size:1rem}
+.pk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-left:3px solid #f4f5f0}
+.sp{border:0;border-right:3px solid #f4f5f0;border-top:3px solid #f4f5f0;border-radius:0;background:none;color:#f4f5f0;height:clamp(44px,7.6vh,92px);padding:3px;display:grid;place-items:center;font:600 max(.85rem,14px)/1 "Overpass Mono",monospace}
+.sp.free{color:var(--yel)}.sp:hover{background:#2c323b}.sp svg{height:clamp(36px,6.6vh,82px);max-width:100%;animation:in .35s ease-out}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}.ctl label{display:grid;gap:2px;font-size:max(.86rem,14px);flex:1 1 8rem}.ctl select{background:#0d0f12;color:#f4f5f0;border:2px solid #8493a1;padding:0 .6rem;width:100%}.ctl .btn{flex:1 1 7rem;padding-inline:.5rem}
+.chat{background:var(--card);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.log{flex:1 1 0;min-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+.b{padding:.6rem .9rem .45rem;border-radius:14px;max-width:90%;line-height:1.35;overflow-wrap:anywhere}.b.u{background:var(--blue);color:#fff;align-self:end;border-bottom-right-radius:3px}.b.a{background:var(--bg);align-self:start;border-bottom-left-radius:3px}
+.q{display:flex;flex-wrap:wrap;gap:.5rem}.q button{background:none;border:2px solid var(--link);color:var(--link);padding:.3rem .7rem .15rem;text-align:left}.q button:hover{background:var(--bg)}
+.chat form{display:flex;gap:.5rem}.chat input{flex:1;background:var(--bg);color:var(--ink);border:2px solid var(--soft);padding:3px .7rem 0}.chat .btn{background:var(--blue);color:#fff}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}.log{flex:none;height:220px}}@media(max-width:560px){.pk{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<section class="s" id="demoa" data-n="Probatu"><div class="in" style="gap:.8rem;padding-block:1rem">
+<div class="row" style="justify-content:space-between"><h2><span data-free></span> leku libre, 40 plazatik</h2><p class="small soft" style="max-width:30em">Erakustaldi bat da: autoak asmatuta daude eta txatak prestatutako erantzunak ematen ditu. E: elektrikoa; G: gasolina; D: diesela.</p></div>
+<div class="demo">
+<div class="lot"><div id="zones" style="display:grid;gap:.6rem"></div>
+<div class="ctl"><button class="btn" id="enter">Auto bat sartu</button><button class="btn alt" id="fill">Bete dena</button><button class="btn alt" id="empty">Hustu dena</button></div>
+<p id="msg" role="status">Sakatu leku bat, autoa sartzeko edo ateratzeko.</p></div>
+<div class="chat"><h3>Galdetu nahi duzuna</h3><div class="log" id="log" role="log" tabindex="0" aria-label="Elkarrizketa"></div><div class="q" id="qs"></div><form id="f"><input id="ask" aria-label="Zure galdera" placeholder="Idatzi galdera" autocomplete="off" maxlength="140"><button class="btn">Galdetu</button></form></div>
+</div></div></section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}.who button{border:3px solid #fff;background:none;font-size:1.35rem;padding:1.1rem .6rem .9rem}.who button:hover{background:#4520d0}.who button[aria-pressed=true]{background:#fff;color:#5a31f4}
+.win{font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.15;font-weight:800;min-height:4.7em;display:flex;align-items:center;text-wrap:balance}
+@media(max-width:760px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s b1" id="zuretzat" data-n="Zuretzat"><div class="in">
+<h2>Zer irabazten duzu?</h2>
+<div class="who" id="who"></div><p class="win" id="win" role="status"></p>
+</div></section>
+
+<style>
+.wall{display:grid;grid-template-columns:minmax(0,.8fr) 3rem minmax(0,1fr) 3rem minmax(0,1fr) 3rem minmax(0,.9fr);align-items:center}
+.wall .st{min-height:9rem;display:flex;flex-direction:column;justify-content:center;gap:.3rem}.st.bad{border-color:#ff9c92;background:#4d1f1f}.st.good{border-color:#8fdca9;background:#163b29}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}.cases button{border:2px solid #8493a1;background:none;text-align:left;padding:.9rem 1rem;line-height:1.3}.cases button:hover{background:#2c323b}.cases button[aria-pressed=true]{background:var(--yel);color:#0d0f12;border-color:var(--yel)}
+.ver{font-size:1.35rem;min-height:3.6em}
+@media(max-width:760px){.wall,.cases{grid-template-columns:minmax(0,1fr)}.wall .st{min-height:0}}
+</style>
+<section class="s b3" id="segurtasuna" data-n="Segurua da?"><div class="in">
+<h2>Eta segurua da? Etxe bat bezala zaintzen dugu</h2>
+<p class="lead soft">Sakatu norbait, eta ikusi noraino iristen den.</p>
+<div class="cases" id="cases"></div>
+<div class="wall"><div class="st" data-w="0"><h3>Kalea</h3><p class="soft">Internet</p></div><div class="ar" data-w="1"></div><div class="st" data-w="1"><h3>Atezaina</h3><p class="soft">Nor sar daitekeen erabakitzen du</p></div><div class="ar" data-w="2"></div><div class="st" data-w="2"><h3>Zaindaria</h3><p class="soft">Susmagarriak harrapatzen ditu</p></div><div class="ar" data-w="3"></div><div class="st" data-w="3"><h3>Etxe barrua</h3><p class="soft">Zure datuak</p></div></div>
+<p class="ver" id="ver" role="status"></p>
+</div></section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.file{background:#5a31f4;color:#fff;border-radius:12px;padding:1.5rem 1rem 1.2rem;font-size:1.3rem;font-weight:700;text-align:center;transition:opacity .35s,transform .35s,background .35s}
+.files.gone .file{opacity:.35;background:#2c323b;transform:scale(.93);text-decoration:line-through}
+@media(max-width:760px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" id="kopiak" data-n="Eta hondatzen bada?"><div class="in">
+<h2>Eta ordenagailua hondatzen bada?</h2>
+<p class="lead" id="km" role="status"></p>
+<div class="files" id="files"></div>
+<div class="row"><button class="btn" id="kb"></button></div>
+</div></section>
+
+<style>
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;font-weight:700;margin-bottom:1.6rem;font-size:1.3rem}.calc input{grid-column:1/-1;width:100%;accent-color:#5a31f4;min-height:44px}
+.kwh{font-size:clamp(4rem,11vw,8.4rem);font-weight:800;line-height:.9;white-space:nowrap}
+</style>
+<section class="s b2" id="energia" data-n="Energia"><div class="in">
+<h2>Inor ez badago, pantailak itzalita</h2>
+<div class="two"><div class="calc"><label for="c1">Zenbat pantaila? <output id="o1"></output><input type="range" id="c1" min="1" max="12" value="4"></label><label for="c3">Zenbat ordu itzalita egunean? <output id="o3"></output><input type="range" id="c3" min="0" max="18" value="12"></label></div>
+<div><p class="kwh" id="kwh"></p><p style="font-size:1.5rem;font-weight:700;line-height:1.3">garbigailu jartzeko adina argindar aurreztuta urtean</p></div></div>
+<p class="lead">Gainera, ordenagailuak berrerabiliko ditugu eta paper gutxiago erabiliko dugu.</p>
+<p class="small">Gutxi gorabeherako kalkulua: 60 W pantaila bakoitzeko eta 1 kWh garbigailu bakoitzeko. Benetako datuekin aldatuko da.</p>
+</div></section>
+
+<style>
+.sw{display:inline-flex;border:2px solid var(--link);border-radius:10px;overflow:hidden;max-width:100%}.sw button{border:0;border-radius:0;background:none;color:var(--link);padding:.9rem 1.8rem .7rem;font-size:1.2rem}.sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.tile{border-radius:14px;background:var(--card);padding:1.7rem 1.8rem 1.4rem;min-height:9.5rem;transition:background .25s}.tile h3{font-size:1.6rem;margin-bottom:.4rem}.tile p{font-size:1.25rem;line-height:1.35}.tile.new{background:var(--blue)}
+@media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+</style>
+<section class="s" id="egoera" data-n="Gaur eta bihar"><div class="in">
+<div class="row" style="justify-content:space-between"><h2>Ez gara zerotik hasten</h2><div class="sw" id="sw"><button>Gaur</button><button>Bihar</button></div></div>
+<div class="tiles" id="tiles"></div>
+</div></section>
+
+<style>.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 3rem}.get div{border-top:5px solid var(--yel);padding-top:1rem}.get h3{font-size:1.8rem;margin-bottom:.3rem}.get p{font-size:1.25rem}@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="s b1" id="jasoko" data-n="Zer jasoko duzu"><div class="in" style="gap:2rem">
+<h2>Zer jasoko duzu?</h2>
+<div class="get"><div><h3>Webgune erraz bat</h3><p>Leku libreak, begirada batean.</p></div><div><h3>Pantailak sarreran</h3><p>Sartu aurretik jakiteko lekurik dagoen.</p></div><div><h3>Laguntzaile bat</h3><p>Galdetu, eta berehala erantzuten du.</p></div><div><h3>Lasaitasuna</h3><p>Datuak zainduta, eta beti kopia bat gordeta.</p></div></div>
+<div class="row" style="justify-content:space-between"><p style="font-size:2rem;font-weight:800">Hasiko gara?</p><button class="btn" data-go="3">Berriro probatu</button></div>
+</div></section>
+
+<style>
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem}
+.pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;align-content:start}
+.pl{border:3px solid #0d0f12;border-radius:9px;background:#fcfcf9;color:#0d0f12;font:700 clamp(.95rem,1.5vw,1.25rem)/1 "Overpass Mono",monospace;min-height:4.4rem;padding:.2rem 0 0;border-left:1rem solid var(--blue);transition:transform .15s}
+.pl:hover{transform:translateY(-2px)}.pl[aria-pressed=true]{background:var(--yel)}
+.gname{grid-column:1/-1;font-weight:700;margin-top:.3rem}
+.det{background:var(--bg);border-radius:14px;padding:1.6rem 1.8rem;min-height:27rem}
+.det ul{padding-left:1.1em;margin-top:.5rem}.det li{margin-bottom:.55rem;font-size:1.15rem;line-height:1.38}.det li::marker{color:var(--link)}.det h3{font-size:1.9rem;margin-bottom:.8rem}.det h4{margin:1.1rem 0 0;font-size:1.06rem;color:var(--link)}
+@media(max-width:760px){.mx{grid-template-columns:minmax(0,1fr)}.det{min-height:0;padding:1.2rem}}
+</style>
+<section class="s b4" id="moduluak" data-n="Xehetasun teknikoak"><div class="in">
+<h2>Gehiago jakin nahi duenarentzat</h2>
+<div class="mx"><div class="pls" id="pls"></div><div class="det" id="det" aria-live="polite"></div></div>
+</div></section>
+
+</main>
+<nav aria-label="Pantailak"><button id="prev" aria-label="Aurrekoa"><svg viewBox="0 0 20 20"><path d="M13 3l-7 7 7 7"/></svg></button><ol id="ol"></ol><button id="full" aria-label="Pantaila osoa"><svg viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button><button id="next" aria-label="Hurrengoa"><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></button></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorAll(q)];
+const press=(list,k)=>list.forEach((b,i)=>b.setAttribute("aria-pressed",i===k));
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+
+// ---------- Aparkalekua: egoera bakarra pantaila guztientzat
+const Z=[{n:"Ikasleak",a:"Ikasleen gunea",k:"A",c:20},{n:"Irakasleak",a:"Irakasleen gunea",k:"B",c:10},{n:"Publikoa",a:"Gune publikoa",k:"C",c:10}];
+const T=[{n:"Elektrikoa",s:"E",f:"#ffe14d",re:/elektriko/},{n:"ECO",s:"ECO",f:"#5fe3a1",re:/\beco/},{n:"Gasolina",s:"G",f:"#f4f5f0",re:/gasolina/},{n:"Diesela",s:"D",f:"#ff9d5c",re:/diesel/}];
+let seed=51;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,ri=n=>Math.floor(rnd()*n);
+const L="BCDFGHJKLMNPRSTVWXYZ",plate=()=>(ri(9000)+1000)+" "+[0,0,0].map(()=>L[ri(20)]).join("");
+const S=[];Z.forEach((z,zi)=>{for(let i=1;i<=z.c;i++)S.push({z:zi,id:z.k+"-"+String(i).padStart(2,"0"),car:rnd()<.42?{p:plate(),t:ri(4)}:null})});
+const free=zi=>S.filter(s=>!s.car&&(zi==null||s.z===zi)).length;
+const car=t=>`<svg viewBox="0 0 40 70" aria-hidden="true"><rect x="3" y="2" width="34" height="66" rx="11" fill="${T[t].f}"/><path d="M8 20q12-7 24 0l-2 8H10z" fill="#0d0f12"/><path d="M10 56h20l1 6q-11 4-22 0z" fill="#0d0f12"/><text x="20" y="47" text-anchor="middle" font-size="${T[t].s.length>1?12:16}" font-weight="700" fill="#0d0f12" font-family="Overpass,Arial">${T[t].s}</text></svg>`;
+const lib=n=>n===0?"ez dago leku librerik":n===1?"leku libre bat dago":`${n} leku libre daude`;
+$("zones").innerHTML=Z.map((z,zi)=>`<div><div class="zh"><span>${z.n}</span><span id="z${zi}"></span></div><div class="pk">${S.map((s,i)=>s.z===zi?`<button class="sp" data-i="${i}"></button>`:"").join("")}</div></div>`).join("");
+const paint=i=>{const s=S[i],b=document.querySelector(`.sp[data-i="${i}"]`);b.className="sp"+(s.car?"":" free");b.innerHTML=s.car?car(s.car.t):s.id.slice(2);b.setAttribute("aria-label",s.car?`${s.id}, okupatuta, ${T[s.car.t].n}, ${s.car.p}. Atera`:`${s.id}, libre. Sartu`);b.title=s.car?`${s.id}: ${s.car.p}, ${T[s.car.t].n}`:`${s.id}: libre`};
+const totals=()=>{all("[data-free]").forEach(e=>e.textContent=free());Z.forEach((z,i)=>$("z"+i).textContent=free(i)?`${free(i)} libre / ${z.c}`:`Beteta / ${z.c}`);};
+const put=(i,t)=>{S[i].car={p:plate(),t};paint(i)},out=i=>{const c=S[i].car;S[i].car=null;paint(i);return c};
+const say=m=>$("msg").textContent=m;
+S.forEach((s,i)=>paint(i));totals();
+const enter=i=>{put(i,ri(4));totals();say(`Auto bat sartu da. ${free()?"Orain "+lib(free()):"Aparkalekua beteta dago"}.`)};
+$("zones").onclick=e=>{const b=e.target.closest(".sp");if(!b)return;const i=+b.dataset.i;if(S[i].car){out(i);totals();say(`Auto bat atera da. Orain ${lib(free())}.`)}else enter(i)};
+$("enter").onclick=()=>{const c=S.map((s,i)=>i).filter(i=>!S[i].car);c.length?enter(c[ri(c.length)]):say("Beteta dago: sistemak ez dio sartzen uzten.")};
+$("fill").onclick=()=>{S.forEach((s,i)=>{if(!s.car)put(i,ri(4))});totals();say("Beteta dago. Saiatu beste auto bat sartzen, edo galdetu txatean.")};
+$("empty").onclick=()=>{S.forEach((s,i)=>{if(s.car)out(i)});totals();say("Aparkalekua hutsik dago.")};
+
+// ---------- Azala
+const bays=[0,2,null,1,3,0,null,2];
+const road=()=>{$("road").innerHTML=bays.map((t,i)=>`<button class="bay${t==null?" free":""}" data-i="${i}" aria-label="${t==null?"Plaza librea. Auto bat sartu":"Plaza okupatua. Autoa atera"}">${t==null?"Libre":car(t)}</button>`).join("")};road();
+$("road").onclick=e=>{const b=e.target.closest(".bay");if(!b)return;const i=+b.dataset.i;bays[i]=bays[i]==null?ri(4):null;const h=document.createElement("div");h.innerHTML=bays[i]==null?"":car(bays[i]);b.className="bay"+(bays[i]==null?" free":"");b.textContent=bays[i]==null?"Libre":"";if(h.firstChild)b.append(h.firstChild);b.setAttribute("aria-label",bays[i]==null?"Plaza librea. Auto bat sartu":"Plaza okupatua. Autoa atera")};
+
+// ---------- Arazoa: bilatu lekua
+let hc=[],hn=0,hd=false;
+const hunt=()=>{hc=Array(12).fill(0).map(()=>ri(4));const a=6+ri(6);hc[a]=null;hn=0;hd=false;$("hunt").innerHTML=hc.map(()=>`<button aria-label="Begiratu leku hau">?</button>`).join("");$("hm").textContent="Sakatu leku bat libre dagoen ikusteko. Presaka zabiltza!"};
+const open1=(b,i)=>{b.className=hc[i]==null?"free":"seen";b.innerHTML=hc[i]==null?"Libre!":car(hc[i]);b.setAttribute("aria-label",hc[i]==null?"Libre":"Okupatuta")};
+$("hunt").onclick=e=>{const b=e.target.closest("button");if(!b||b.className||hd)return;const i=[...$("hunt").children].indexOf(b);open1(b,i);hn++;if(hc[i]==null){hd=true;$("hm").textContent=hn===1?"Zortea izan duzu: lehenengoan aurkitu duzu! Saiatu berriro.":`Aurkitu duzu, baina ${hn} leku begiratu behar izan dituzu.`}else $("hm").textContent=hn===1?"Okupatuta. Jarraitu bilatzen.":`Okupatuta. ${hn} leku begiratu dituzu, eta oraindik bueltaka.`};
+$("hs").onclick=()=>{hd=true;[...$("hunt").children].forEach(open1);$("hm").textContent="Begirada batean: hor dago leku librea. Bueltarik gabe."};
+$("hr").onclick=hunt;hunt();
+
+// ---------- Sistema
+let ft=[];const light=(attr,n)=>all(`[data-${attr}]`).forEach(e=>e.classList.toggle("on",+e.dataset[attr]<=n));
+const run=inn=>{ft.forEach(clearTimeout);const c=S.map((s,i)=>i).filter(i=>!!S[i].car!==inn);light("f",-1);
+ if(!c.length){$("f0").textContent=inn?"Ez dago leku librerik":"Ez dago autorik barruan";light("f",0);return}
+ const i=c[ri(c.length)],s=S[i];let v=s.car;if(inn)v={p:plate(),t:ri(4)};
+ $("f0").textContent=`${inn?"Sartu da":"Atera da"}: ${v.p}`;light("f",0);
+ ft=[setTimeout(()=>{light("f",1);$("f1").textContent=inn?"Leku libre bat gutxiago. Apuntatuta!":"Leku libre bat gehiago. Apuntatuta!";if(inn)s.car=v;else s.car=null;paint(i)},700),setTimeout(()=>{light("f",2);totals()},1500)]};
+$("fin").onclick=()=>run(true);$("fout").onclick=()=>run(false);
+
+// ---------- Txata
+const bub=(t,c)=>{const d=document.createElement("div");d.className="b "+c;d.textContent=t;$("log").append(d);$("log").scrollTop=1e6};
+const answer=q=>{const t=q.toLowerCase(),m=t.replace(/[\s-]/g,"").match(/\d{4}[a-z]{3}/);
+ if(m){const s=S.find(s=>s.car&&s.car.p.replace(" ","").toLowerCase()===m[0]);return s?`Bai, ibilgailu hori ${s.id} plazan dago.`:"Ez, matrikula hori ez dago aparkalekuan."}
+ const ti=T.findIndex(x=>x.re.test(t));if(ti>=0)return `Barruan dauden ibilgailuen artean, mota honetakoak (${T[ti].n}): ${S.filter(s=>s.car&&s.car.t===ti).length}.`;
+ const zi=/irakasle/.test(t)?1:/ikasle/.test(t)?0:/publiko|bisitari/.test(t)?2:-1;
+ if(zi>=0){const f=S.find(s=>s.z===zi&&!s.car);return `${Z[zi].a}n ${lib(free(zi))}.`+(f?` Lehenengoa ${f.id} da.`:"")}
+ if(/libre|leku|plaza|bete|aparka|parking/.test(t)){const n=free();return n?`Bai, une honetan ${lib(n)}: ${Z.map((z,i)=>`${z.n}, ${free(i)}`).join("; ")}.`:"Ez, aparkalekua beteta dago."}
+ if(/kaixo|egun on|aupa/.test(t))return "Kaixo! Galdetu leku libreei, guneei edo ibilgailu motei buruz.";
+ return "Demo honetan leku libreei, guneei, ibilgailu motei eta matrikulei buruz bakarrik erantzuten dut."};
+const ask=q=>{bub(q,"u");bub(answer(q),"a")};
+const Q=["Ba al dago leku librerik aparkalekuan?","Eta irakasleen gunean?","Zenbat auto elektriko daude?"];
+$("qs").innerHTML=Q.map(q=>`<button type="button">${q}</button>`).join("");$("qs").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
+$("f").onsubmit=e=>{e.preventDefault();const v=$("ask").value.trim();if(v){ask(v);$("ask").value=""}};
+
+// ---------- Moduluak
+const M=[["WAE","Web-ataria","CMSa instalatu, beharretara egokitu eta datu-basearekin konektatu.",["WordPress-ekin egina eta datu-basearekin konektatuta, edukiera denbora errealean erakusteko.","Hiru rol: bisitaria, langilea eta administratzailea.","Plugin edo widget propioa, sarrera-irteeretako eta aparkalekuko panelak elikatzeko."]],
+["IA","Txat-agentea","Agentea webgunean integratu, datu-basearekin konektatu eta bere beharra justifikatu.",["n8n bidez datu-baseari galdetu eta erabiltzaileari erantzuten dio.","Hermes Agent orkestrazio-motor nagusia da, <code>.md</code> fitxategiekin konfiguratuta.","Memoria, kontsulta-iturriak eta azpiagenteak bereizita: edukiera, mugikortasuna eta analitika.","Erabilera-kasu praktikoekin dokumentatuta."]],
+["DBKSA","Datu-basea","Datu-basea konfiguratu, sarbideak kontrolatu, automatizatu eta optimizatu.",["Sarrera-irteerak, matrikulak, edukiera eta ibilgailu motak, Agenda 2030eko irizpideekin.","<code>EVENT</code> bidezko segurtasun-kopiak, artxibatzea eta optimizazioa.","Indizeak eta <code>EXPLAIN</code>, bilaketak azkartzeko.","<code>TRIGGER</code> eta prozedurak salbuespenetarako.","Erabiltzaile bakoitzari behar dituen baimenak bakarrik."]],
+["SEA","Zerbitzaria eta domeinua","Direktorio-zerbitzua eta urruneko administrazioa kudeatu; lanak script bidez automatizatu.",["Ubuntu Server eguneratua, aurreko faseko zerbitzuak bertara migratuta.","Samba AD: erabiltzaileak, taldeak eta baimenak modu zentralizatuan.","Mantentze-script automatikoak, adibidez log zaharrak garbitzeko.","Urruneko kudeaketa, SSH bidez."]],
+["SZI","Sareko zerbitzuak","DNS, DHCP, web eta fitxategi-transferentziako zerbitzuak administratu.",["Apache, Virtual Host-ekin, HTTPS-rekin eta alderantzizko proxyarekin.","FTPS <code>vsftpd</code>-rekin, erabiltzaile bakoitza bere karpetan isolatuta.","DNS eta DHCP, aurreko fasetik migratuta eta hobetuta."]],
+["SEH","Sarearen segurtasuna","Firewall-a, proxya eta urruneko sarbide segurua ezarri; erabilgarritasun handia landu.",["pfSense firewall-a eta ACL zerrendak, baimenik gabeko sarbideak blokeatzeko.","IDS/IPS sistema, kanpoko mehatxuak detektatzeko eta blokeatzeko.","VPN bat, kanpotik modu seguruan konektatzeko."]],
+["HO","Babeskopiak eta leheneratzea","Softwarea instalatu, sistemak irudien bidez berreskuratu eta DPZko hardwarea ezarri.",["Cobian Reflector: kopia osoa, inkrementala eta diferentziala, leheneratze-probekin.","Clonezilla: sistemaren irudi osoa sortu eta makina batean leheneratzea.","Eskuliburua, urratsez urrats eta pantaila-argazkiekin."]],
+["PYTHON","Zerbitzariaren monitorizazioa","Programak idatzi, probatu eta araztu, liburutegiak eta datu mota aurreratuak erabiliz.",["CPUa, RAM memoria eta diskoa ikusteko programa, <code>psutil</code>-ekin.","Klase eta objektuekin egituratuta.","Kode dokumentatua, erabilera-gida laburra eta bideoa."]],
+["PSAI","Iraunkortasun-plana","Ekonomia zirkularrean oinarritutako zerbitzuak proposatu eta inpaktua gutxitu.",["Planaren fase guztiak, ekonomia zirkularraren printzipioekin.","Zerbitzariak birtualizatzea, ekipoak berrerabiltzea eta paper gutxiago erabiltzea.","Panelak ordutegiz kanpo automatikoki itzaltzea.","Zentroari ematen dion balioa eta Agenda 2030i egiten dion ekarpena justifikatzea."]]];
+const G=["Erabiltzaileak ikusten duena","Sistemaren azpiegitura","Sistemaren zaintza"];
+$("pls").innerHTML=M.map((m,i)=>(i%3?"":`<p class="gname">${G[i/3]}</p>`)+`<button class="pl">${m[0]}</button>`).join("");
+const pl=all(".pl"),mod=i=>{press(pl,i);const m=M[i];$("det").innerHTML=`<h3>${m[1]}</h3><h4>Helburua</h4><p style="font-size:1.15rem">${m[2]}</p><h4>Gure proposamena</h4><ul>${m[3].map(x=>`<li>${x}</li>`).join("")}</ul>`};
+pl.forEach((b,i)=>b.onclick=()=>mod(i));mod(0);
+
+// ---------- Zuretzat
+const W=[["Ikaslea","Etxetik atera aurretik badakizu lekurik dagoen."],["Irakaslea","Zuzenean zure gunera, eta klasera garaiz."],["Zuzendaritza","Une oro badakizu zenbat jende eta zenbat auto dauden barruan."],["Bisitaria","Sarrerako pantailak esaten dizu lekurik dagoen."]];
+$("who").innerHTML=W.map(w=>`<button>${w[0]}</button>`).join("");const wh=all("#who button"),who=i=>{press(wh,i);$("win").textContent=W[i][1]};wh.forEach((b,i)=>b.onclick=()=>who(i));who(0);
+
+// ---------- Segurtasuna: [testua, noraino, onartuta, azalpena]
+const C=[["Webgunea ikusi nahi duen bisitaria",3,1,"Aurrera! Atezainak ezagutzen du eta ez dago arazorik."],["Datuak hartu nahi dituen ezezaguna",1,0,"Kanpoan. Atezainak ez dio atea irekitzen."],["Mozorrotutako lapurra",2,0,"Harrapatuta! Atezaina engainatu du, baina zaindaria ez."],["Gure teknikaria, etxetik",3,1,"Aurrera! Bere giltza pribatua du."]];
+$("cases").innerHTML=C.map(c=>`<button aria-pressed="false">${c[0]}</button>`).join("");
+let wt=[];const wb=all("#cases button");
+wb.forEach((b,k)=>b.onclick=()=>{press(wb,k);wt.forEach(clearTimeout);wt=[];light("w",-1);all(".wall .st").forEach(e=>e.classList.remove("bad","good"));$("ver").textContent="Badator...";const[,to,ok,tx]=C[k];
+ for(let n=0;n<=to;n++)wt.push(setTimeout(()=>{light("w",n);if(n===to){document.querySelector(`.wall .st[data-w="${n}"]`).classList.add(ok?"good":"bad");$("ver").textContent=tx}},n*650))});
+
+// ---------- Kopiak
+const F=["Autoak","Sarrerak","Irteerak","Erabiltzaileak"];$("files").innerHTML=F.map(f=>`<div class="file">${f}</div>`).join("");
+let ks=0;const KM=["Hemen daude aparkalekuko datu guztiak. Hondatu, lasai.","Dena galdu da... edo ez? Kopia bat gordeta genuen.","Dena bere lekuan. Mugikorreko argazkien kopiarekin bezala: galdu arren, hor daude."],KB=["Hondatu ordenagailua","Berreskuratu kopia","Berriro"];
+const kop=()=>{$("km").textContent=KM[ks];$("kb").textContent=KB[ks];$("files").classList.toggle("gone",ks===1)};$("kb").onclick=()=>{ks=(ks+1)%3;kop()};kop();
+
+// ---------- Energia
+const nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,".");
+const en=()=>{const a=+$("c1").value,h=+$("c3").value;$("o1").textContent=a;$("o3").textContent=h;$("kwh").textContent=nf(Math.round(a*60*h*365/10000)*10)};
+["c1","c3"].forEach(i=>$(i).oninput=en);en();
+
+// ---------- Gaur eta bihar
+const E=[["Webgunea","Badugu, baina ordenagailu bakar batean dabil.","Berria eta errazagoa, sarrerako pantailekin."],["Laguntzailea","Leku libreak bilatzen ditu.","Gehiago daki eta hobeto erantzuten du."],["Segurtasuna","Pasahitz sendoak ditugu.","Atezaina, zaindaria eta giltza pribatua."],["Kopiak","Datuak gordetzen ditugu.","Ordenagailu osoa berreskuratu ahal izango dugu."]];
+$("tiles").innerHTML=E.map(e=>`<div class="tile"><h3>${e[0]}</h3><p></p></div>`).join("");
+const sw=all("#sw button"),day=k=>{press(sw,k);all(".tile").forEach((t,i)=>setTimeout(()=>{t.classList.toggle("new",!!k);t.children[1].textContent=E[i][1+k]},calm.matches?0:i*110))};sw.forEach((b,k)=>b.onclick=()=>day(k));day(0);
+
+// ---------- Nabigazioa: geziak, urruneko agintea, hatza, estekak
+const deck=$("deck"),P=all(".s");$("ol").innerHTML=P.map(p=>`<li><a href="#${p.id}">${p.dataset.n}</a></li>`).join("");const as=all("#ol a");
+let cur=-1,lock=0,chat0=false;
+const show=k=>{if(k===cur)return;cur=k;P.forEach((p,i)=>p.inert=i!==k);as.forEach((a,i)=>i===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));const o=$("ol");o.scrollLeft=as[k].offsetLeft-o.offsetLeft-o.clientWidth/2+as[k].offsetWidth/2;$("prev").disabled=k===0;$("next").disabled=k===P.length-1;if(P[k].id==="demoa"&&!chat0){chat0=true;ask(Q[0])}try{history.replaceState(null,"","#"+P[k].id)}catch{}};
+const go=(k,now)=>{k=Math.max(0,Math.min(P.length-1,k));lock=Date.now()+(now?80:700);show(k);deck.scrollTo({left:k*deck.clientWidth,behavior:now||calm.matches?"auto":"smooth"})};
+let sc=0;deck.addEventListener("scroll",()=>{clearTimeout(sc);sc=setTimeout(()=>{if(Date.now()>lock)show(Math.round(deck.scrollLeft/deck.clientWidth))},120)},{passive:true});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("ol").onclick=e=>{const i=as.indexOf(e.target.closest("a"));if(i>=0){e.preventDefault();go(i)}};
+all("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$("full").hidden=true}};
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.("input,select"))return;const k={ArrowRight:cur+1,PageDown:cur+1,ArrowLeft:cur-1,PageUp:cur-1,Home:0,End:P.length-1}[e.key];if(k!=null){e.preventDefault();go(k)}});
+const ro=new ResizeObserver(()=>cur>=0&&go(cur,true));ro.observe(deck);
+const fromHash=()=>{const i=P.findIndex(p=>"#"+p.id===location.hash);return i<0?0:i};
+addEventListener("hashchange",()=>{const i=fromHash();if(i!==cur)go(i)});go(fromHash(),true);
+}
+</script>
+</body>
+</html>
